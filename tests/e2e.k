@@ -11,5 +11,10 @@ fn main() {
 
     var unk = ml_encoding::encode_category(99, 4, true);
     assert(unk.ok && unk.width == 5 && unk.active_idx == 4 && ml_encoding::sum_bits(unk) == 1);
+
+    let b1 = ml_encoding::encode_category(0, 0, false);
+    assert(!b1.ok && b1.rc == 1);
+    assert(ml_encoding::encoding_diagnostic(0) == "ok");
+    assert(ml_encoding::encoding_diagnostic(1) == "invalid num_classes (1..15)");
     print("E2E OK");
 }
