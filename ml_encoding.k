@@ -1,7 +1,7 @@
 namespace ml_encoding;
 
 import std;
-import .internal.core;
+import .internal.ml_encoding_core;
 
 struct OneHotVec {
     ok:         bool    = false,
@@ -37,5 +37,5 @@ fn encode_category(cat: i64, num_classes: i64, allow_unknown: bool) -> OneHotVec
 }
 
 fn sum_bits(v: OneHotVec&) -> i64 {
-    return core::onehot_sum(v.bits[..], v.width);
+    return ml_encoding_core::onehot_sum(v.bits[..], v.width);
 }
