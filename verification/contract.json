@@ -1,0 +1,8 @@
+{
+  "scope": "独热（One-Hot）类别特征编码器，支持未知类别严格拒绝或归入未知槽位，保证每行独热和为 1。",
+  "domain": "类别总数、未知类别策略与越界输入组合共 24 组状态。",
+  "mutant": [
+    "    if cat < 0 || cat >= num_classes {",
+    "    if cat < 0 || cat > num_classes {"
+  ]
+}
