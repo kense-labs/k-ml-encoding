@@ -1,6 +1,6 @@
 # k-ml-encoding
 
-K1684 · 类别特征转换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1684 · 类别特征转换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 独热（One-Hot）类别特征编码器，支持未知类别严格拒绝或归入未知槽位，保证每行独热和为 1。
 
@@ -11,7 +11,7 @@ K1684 · 类别特征转换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ml_encoding;`：
 
 ```sh
-k add kense-labs/k-ml-encoding --version "^0.1.0"
+k add kense-labs/k-ml-encoding --version "^0.1.1"
 k lock
 k audit
 ```
