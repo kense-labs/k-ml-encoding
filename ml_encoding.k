@@ -11,13 +11,13 @@ struct OneHotVec {
     bits:       i64[16] = [0; 16],
 }
 
-fn encoding_diagnostic(rc: i64) -> const u8[:] {
+inline fn encoding_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid num_classes (1..15)"; }
     return "unknown category rejected in strict mode";
 }
 
-fn encode_category(cat: i64, num_classes: i64, allow_unknown: bool) -> OneHotVec {
+inline fn encode_category(cat: i64, num_classes: i64, allow_unknown: bool) -> OneHotVec {
     if num_classes < 1 || num_classes > 15 {
         return OneHotVec { ok: false, rc: 1, .. };
     }
@@ -36,6 +36,6 @@ fn encode_category(cat: i64, num_classes: i64, allow_unknown: bool) -> OneHotVec
     return out;
 }
 
-fn sum_bits(v: OneHotVec&) -> i64 {
+inline fn sum_bits(v: OneHotVec&) -> i64 {
     return ml_encoding_core::onehot_sum(v.bits[..], v.width);
 }
